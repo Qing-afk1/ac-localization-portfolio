@@ -9,6 +9,13 @@
 
 ![主菜单](screenshots/01-main-menu.jpg)
 
+## 在线查看
+
+🔗 **[打开 3D 在线查看器](https://qing-afk1.github.io/ac-localization-portfolio/)** —— 可旋转缩放，看减面后的成品模型（2,999 面 / 4K PBR 重采样）
+
+> 桌面 C++ 游戏本身不能直接在浏览器里跑（Cube 引擎是 OpenGL 固定管线 + SDL2）。
+> 想试玩可以下载 `可玩版本.zip`（Windows），或看下面的截图。
+
 ## 技术栈
 
 `C++` · `OpenGL 固定管线` · `SDL2` · `CubeScript` · `Blender Python` · `Python (Pillow / numpy)` · `MSVC 2022`

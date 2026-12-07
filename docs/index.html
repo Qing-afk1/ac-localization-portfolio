@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紫电短刀 — 在线查看 | AssaultCube 武器改造</title>
+<style>
+  :root{
+    --bg:#0b0d12; --panel:rgba(18,21,28,.82); --line:rgba(255,255,255,.09);
+    --ink:#e8e6e1; --dim:#8d8a83; --accent:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+
+  header{position:fixed;left:32px;top:28px;z-index:5;pointer-events:none}
+  header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.01em}
+  header p{margin:6px 0 0;font-size:13px;color:var(--dim);letter-spacing:.04em}
+
+  #panel{position:fixed;left:32px;bottom:32px;z-index:5;background:var(--panel);
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:248px;
+    backdrop-filter:blur(14px)}
+  .row{display:flex;justify-content:space-between;gap:18px;font-size:12.5px;line-height:2}
+  .row span:first-child{color:var(--dim)}
+  .row span:last-child{font-variant-numeric:tabular-nums}
+  .sep{height:1px;background:var(--line);margin:10px 0}
+
+  #tools{position:fixed;right:32px;bottom:32px;z-index:5;display:flex;gap:8px}
+  button{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.05);
+    color:var(--ink);font-size:12.5px;padding:9px 14px;border-radius:10px;cursor:pointer;
+    font-family:inherit;transition:.16s}
+  button:hover{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5)}
+  button[aria-pressed="true"]{background:rgba(139,92,246,.28);border-color:rgba(139,92,246,.7)}
+
+  #hint{position:fixed;right:34px;top:34px;z-index:5;font-size:12px;color:var(--dim)}
+
+  #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;
+    background:var(--bg);transition:opacity .5s}
+  #loading .bar{width:180px;height:2px;background:rgba(255,255,255,.1);overflow:hidden;border-radius:2px}
+  #loading .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  #loading p{font-size:12.5px;color:var(--dim);margin:14px 0 0;text-align:center}
+  #loading.done{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<header>
+  <h1>紫电短刀</h1>
+  <p>AssaultCube 武器改造 · 自制 3D 模型在线查看</p>
+</header>
+
+<div id="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+
+<div id="panel">
+  <div class="row"><span>三角面</span><span id="stat-tris">—</span></div>
+  <div class="row"><span>贴图</span><span id="stat-tex">—</span></div>
+  <div class="row"><span>文件</span><span id="stat-size">1.63 MB</span></div>
+  <div class="sep"></div>
+  <div class="row"><span>来源</span><span>混元 3D → Blender</span></div>
+  <div class="row"><span>流程</span><span>减面 · PCA 正轴 · 自制 md3</span></div>
+</div>
+
+<div id="tools">
+  <button id="btn-wire" aria-pressed="false">线框</button>
+  <button id="btn-spin" aria-pressed="true">自动旋转</button>
+  <button id="btn-reset">重置视角</button>
+</div>
+
+<div id="loading">
+  <div>
+    <div class="bar"><i id="loadbar"></i></div>
+    <p id="loadtext">正在载入模型…</p>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const app = document.getElementById('app');
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b0d12);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.01, 100);
+camera.position.set(1.1, 0.5, 1.5);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 0.6;
+controls.maxDistance = 6;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 0.9;
+
+// 地面反射感
+const grid = new THREE.GridHelper(8, 40, 0x2a2f3a, 0x181c24);
+grid.position.y = -0.55;
+scene.add(grid);
+
+// 关键光
+const key = new THREE.DirectionalLight(0xffffff, 2.4);
+key.position.set(2.2, 3.0, 1.8);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x8b5cf6, 2.0);
+rim.position.set(-2.4, 1.2, -2.0);
+scene.add(rim);
+
+let mesh = null, wireOn = false;
+
+const bar = document.getElementById('loadbar');
+const loadtext = document.getElementById('loadtext');
+
+new GLTFLoader().load('assets/blade.glb', (gltf) => {
+  const root = gltf.scene;
+
+  // 归一化尺寸并居中
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  const s = 1.6 / maxDim;
+  root.scale.setScalar(s);
+  root.position.sub(center.multiplyScalar(s));
+
+  let tris = 0, texSet = new Set();
+  root.traverse(o => {
+    if (o.isMesh) {
+      mesh = o;
+      const g = o.geometry;
+      tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+      ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach(k => {
+        if (o.material && o.material[k]) texSet.add(o.material[k].uuid);
+      });
+    }
+  });
+
+  scene.add(root);
+  bar.style.width = '100%';
+  document.getElementById('stat-tris').textContent = Math.round(tris).toLocaleString();
+  document.getElementById('stat-tex').textContent = texSet.size + ' 张 PBR';
+  document.getElementById('loading').classList.add('done');
+
+  // 自动取景
+  controls.target.set(0, 0, 0);
+  camera.position.set(1.35, 0.62, 1.75);
+  controls.update();
+}, (e) => {
+  if (e.total) {
+    const p = Math.round(e.loaded / e.total * 100);
+    bar.style.width = p + '%';
+    loadtext.textContent = '正在载入模型… ' + p + '%';
+  }
+}, (err) => {
+  loadtext.textContent = '模型载入失败：' + err;
+});
+
+document.getElementById('btn-wire').onclick = (e) => {
+  if (!mesh) return;
+  wireOn = !wireOn;
+  mesh.material.wireframe = wireOn;
+  e.currentTarget.setAttribute('aria-pressed', String(wireOn));
+};
+document.getElementById('btn-spin').onclick = (e) => {
+  controls.autoRotate = !controls.autoRotate;
+  e.currentTarget.setAttribute('aria-pressed', String(controls.autoRotate));
+};
+document.getElementById('btn-reset').onclick = () => {
+  camera.position.set(1.35, 0.62, 1.75);
+  controls.target.set(0, 0, 0);
+  controls.update();
+};
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>
