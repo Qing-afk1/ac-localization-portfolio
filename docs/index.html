@@ -89,7 +89,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const app = document.getElementById('app');
@@ -137,9 +136,7 @@ let mesh = null, wireOn = false;
 const bar = document.getElementById('loadbar');
 const loadtext = document.getElementById('loadtext');
 
-new GLTFLoader().setDRACOLoader(
-  new DRACOLoader().setDecoderPath('https://unpkg.com/three@0.160.0/examples/jsm/libs/draco/')
-).load('assets/blade.glb', (gltf) => {
+new GLTFLoader().load('assets/blade.glb?v=2', (gltf) => {
   const root = gltf.scene;
 
   // 归一化尺寸并居中
