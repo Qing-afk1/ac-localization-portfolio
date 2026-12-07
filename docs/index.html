@@ -55,9 +55,10 @@
 <div id="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
 
 <div id="panel">
-  <div class="row"><span>三角面</span><span id="stat-tris">—</span></div>
+  <div class="row"><span>展示模型</span><span id="stat-tris">—</span></div>
+  <div class="row"><span>入引擎</span><span>2,999 面</span></div>
   <div class="row"><span>贴图</span><span id="stat-tex">—</span></div>
-  <div class="row"><span>文件</span><span id="stat-size">1.63 MB</span></div>
+  <div class="row"><span>文件</span><span id="stat-size">3.2 MB</span></div>
   <div class="sep"></div>
   <div class="row"><span>来源</span><span>混元 3D → Blender</span></div>
   <div class="row"><span>流程</span><span>减面 · PCA 正轴 · 自制 md3</span></div>
@@ -162,7 +163,7 @@ new GLTFLoader().load('assets/blade.glb?v=2', (gltf) => {
 
   scene.add(root);
   bar.style.width = '100%';
-  document.getElementById('stat-tris').textContent = Math.round(tris).toLocaleString();
+  document.getElementById('stat-tris').textContent = Math.round(tris).toLocaleString() + ' 面';
   document.getElementById('stat-tex').textContent = texSet.size + ' 张 PBR';
   document.getElementById('loading').classList.add('done');
 
