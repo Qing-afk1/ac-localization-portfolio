@@ -1,0 +1,8 @@
+*.blend
+*.blend1
+*.fbx
+*.glb
+*.md3
+*.zip
+__pycache__/
+)
