@@ -34,6 +34,13 @@
   button:hover{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5)}
   button[aria-pressed="true"]{background:rgba(139,92,246,.28);border-color:rgba(139,92,246,.7)}
 
+
+  #tools a#btn-dl{ text-decoration:none; display:inline-flex; align-items:center;
+    border:1px solid rgba(139,92,246,.7); background:rgba(139,92,246,.28);
+    color:var(--ink); font-size:12.5px; padding:9px 16px; border-radius:10px;
+    transition:.16s }
+  #tools a#btn-dl:hover{ background:rgba(139,92,246,.45); border-color:rgba(139,92,246,.95) }
+
   #hint{position:fixed;right:34px;top:34px;z-index:5;font-size:12px;color:var(--dim)}
 
   #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;
@@ -52,7 +59,7 @@
   <p>AssaultCube 武器改造 · 自制 3D 模型在线查看</p>
 </header>
 
-<div id="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+<div id="hint">拖动旋转 · 滚轮缩放 · 右键平移　｜　完整游戏需下载（Windows 桌面程序）</div>
 
 <div id="panel">
   <div class="row"><span>展示模型</span><span id="stat-tris">—</span></div>
@@ -68,6 +75,8 @@
   <button id="btn-wire" aria-pressed="false">线框</button>
   <button id="btn-spin" aria-pressed="true">自动旋转</button>
   <button id="btn-reset">重置视角</button>
+  <a id="btn-dl" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip"
+     target="_blank" rel="noopener">↓ 下载游戏试玩</a>
 </div>
 
 <div id="loading">
