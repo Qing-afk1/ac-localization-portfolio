@@ -1,89 +1,519 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-device="desktop">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>紫电短刀 — 在线查看 | AssaultCube 武器改造</title>
+<title>AssaultCube 中文增强版｜紫电短刀 · 下载即玩</title>
+<meta name="description" content="AssaultCube 中文增强版 v1.0：自制紫电短刀、四套可切换涂装、完整中文界面。Windows 免安装包，解压后双击启动即可开局。">
+<meta name="theme-color" content="#090b0f">
+<meta property="og:title" content="AssaultCube 中文增强版｜紫电短刀 · 下载即玩">
+<meta property="og:description" content="解压、双击、开局。自带自制紫电短刀与完整中文界面的 AssaultCube，Windows 免安装版 v1.0 已发布。">
+<meta property="og:image" content="https://qing-afk1.github.io/ac-localization-portfolio/assets/gameplay-main-menu.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317142b'/%3E%3Cpath d='M19 3 7 18h8l-2 11 12-17h-8z' fill='%23b8a0ff'/%3E%3C/svg%3E">
+<script>
+  // 手机 / 平板只用于预览：把最显眼的操作换成“复制链接，到电脑打开”。
+  (function () {
+    var uaMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    var iPad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+    var uadMobile = !!(navigator.userAgentData && navigator.userAgentData.mobile);
+    document.documentElement.dataset.device = (uaMobile || iPad || uadMobile) ? 'mobile' : 'desktop';
+  })();
+</script>
 <style>
   :root{
-    --bg:#0b0d12; --panel:rgba(18,21,28,.82); --line:rgba(255,255,255,.09);
-    --ink:#e8e6e1; --dim:#8d8a83; --accent:#8b5cf6;
+    --ink:#090b0f;
+    --surface:#11141b;
+    --text:#f1ede5;
+    --soft:#c8c2b6;
+    --muted:#9d988c;
+    --sand:#d6b77c;
+    --violet:#9a7bff;
+    --violet-bright:#c2aeff;
+    --line:rgba(241,237,229,.11);
+    --download:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
-    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;overflow:hidden}
-  #app{position:fixed;inset:0}
-  canvas{display:block}
+  html{scroll-behavior:smooth;scroll-padding-top:28px;overflow-x:clip}
+  body{margin:0;background:var(--ink);color:var(--text);
+    font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  button{font:inherit}
+  ::selection{background:rgba(154,123,255,.36);color:#fff}
+  :focus-visible{outline:2px solid var(--sand);outline-offset:4px}
+  .mobile-only{display:none!important}
+  html[data-device="mobile"] .mobile-only{display:inline-flex!important}
+  html[data-device="mobile"] p.mobile-note{display:block!important}
+  html[data-device="mobile"] .desktop-only{display:none!important}
 
-  header{position:fixed;left:32px;top:28px;z-index:5;pointer-events:none}
-  header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:.01em}
-  header p{margin:6px 0 0;font-size:13px;color:var(--dim);letter-spacing:.04em}
+  /* ---------- top bar ---------- */
+  .site-header{max-width:1360px;height:86px;margin:0 auto;padding:0 44px;
+    display:flex;align-items:center;justify-content:space-between;position:relative;z-index:20}
+  .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#251b49,#5b41b2);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 24px rgba(97,65,202,.22)}
+  .brand-mark svg{width:19px;height:19px;display:block}
+  .brand-copy{display:flex;flex-direction:column;line-height:1.12}
+  .brand-copy b{font-family:var(--download);font-size:17px;font-weight:700;letter-spacing:.045em}
+  .brand-copy small{margin-top:4px;color:var(--muted);font-size:10.5px;letter-spacing:.19em}
+  .site-nav{display:flex;align-items:center;gap:30px;font-size:13.5px}
+  .site-nav a{text-decoration:none}
+  .site-nav .nav-link{color:#aaa69d;transition:color .16s}
+  .site-nav .nav-link:hover{color:var(--text)}
+  .nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;
+    color:#eee7ff;border:1px solid rgba(184,160,255,.38);background:rgba(139,92,246,.12);transition:.16s}
+  .nav-cta:hover{background:rgba(139,92,246,.24);border-color:rgba(184,160,255,.7)}
+  .nav-cta svg{width:14px;height:14px}
 
-  #panel{position:fixed;left:32px;bottom:32px;z-index:5;background:var(--panel);
-    border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:248px;
-    backdrop-filter:blur(14px)}
-  .row{display:flex;justify-content:space-between;gap:18px;font-size:12.5px;line-height:2}
-  .row span:first-child{color:var(--dim)}
-  .row span:last-child{font-variant-numeric:tabular-nums}
-  .sep{height:1px;background:var(--line);margin:10px 0}
+  /* ---------- hero ---------- */
+  .hero{position:relative;max-width:1360px;margin:0 auto;padding:44px 44px 82px;
+    display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    gap:clamp(38px,5vw,78px);align-items:center;min-height:calc(100vh - 86px)}
+  .hero::before{content:"";position:absolute;z-index:-2;width:850px;height:850px;right:-270px;top:-190px;
+    background:radial-gradient(circle,rgba(126,87,255,.28),rgba(126,87,255,.07) 43%,transparent 70%);
+    pointer-events:none}
+  .hero::after{content:"";position:absolute;z-index:-1;width:520px;height:520px;left:-310px;bottom:-260px;
+    background:radial-gradient(circle,rgba(214,183,124,.09),transparent 66%);pointer-events:none}
+  .release-chip{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border-radius:999px;
+    color:#ddd3ff;background:rgba(151,124,255,.09);border:1px solid rgba(174,151,255,.23);
+    font-size:12px;font-weight:600;letter-spacing:.03em}
+  .release-dot{width:6px;height:6px;border-radius:50%;background:#b8a0ff;box-shadow:0 0 0 4px rgba(154,123,255,.13);
+    animation:signal 2.8s ease-in-out infinite}
+  .release-chip i{display:block;width:1px;height:11px;background:rgba(255,255,255,.18)}
+  @keyframes signal{50%{box-shadow:0 0 0 7px rgba(154,123,255,0)}}
+  .edition-name{margin:27px 0 12px;color:var(--sand);font-size:14px;font-weight:700;letter-spacing:.1em}
+  h1{margin:0;font-size:clamp(54px,5.9vw,90px);line-height:1.06;font-weight:900;letter-spacing:-.055em;text-wrap:balance}
+  h1 span{display:inline-block;color:var(--violet-bright);text-shadow:0 0 36px rgba(154,123,255,.22)}
+  .lede{margin:25px 0 0;max-width:36em;color:var(--soft);font-size:16.5px;line-height:1.85;letter-spacing:.005em}
+  .hero-actions{margin-top:31px;display:flex;align-items:stretch;flex-wrap:wrap;gap:12px}
+  .btn{min-height:66px;display:inline-flex;align-items:center;justify-content:center;gap:13px;
+    padding:11px 22px;border-radius:14px;text-decoration:none;border:1px solid transparent;
+    cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,border-color .18s}
+  .btn-primary{color:#171025;background:linear-gradient(135deg,#c8b8ff 0%,#a787ff 100%);
+    box-shadow:0 16px 40px rgba(116,83,246,.27),inset 0 1px 0 rgba(255,255,255,.48)}
+  .btn-primary:hover{transform:translateY(-2px);background:linear-gradient(135deg,#d4c8ff,#b191ff);
+    box-shadow:0 20px 48px rgba(116,83,246,.38),inset 0 1px 0 rgba(255,255,255,.58)}
+  .btn-primary:active{transform:translateY(0)}
+  .btn-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(26,16,45,.11)}
+  .btn-icon svg{width:20px;height:20px}
+  .btn-copy{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.25}
+  .btn-copy strong{font-size:15.5px;font-weight:800;letter-spacing:.015em}
+  .btn-copy small{margin-top:4px;font-family:var(--download);font-size:11.5px;font-weight:600;letter-spacing:.035em;opacity:.68}
+  .btn-ghost{color:var(--text);background:rgba(255,255,255,.035);border-color:var(--line);font-size:13.5px;padding:0 20px}
+  .btn-ghost:hover{background:rgba(214,183,124,.075);border-color:rgba(214,183,124,.45);color:#f4e6cc}
+  .btn-ghost svg{width:15px;height:15px;opacity:.8}
+  .mobile-note{margin:14px 0 0;color:#c3bbcf;font-size:12.5px;line-height:1.7}
+  .install-steps{margin:28px 0 0;padding:0;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 9px;
+    color:#d5d0c5;font-size:13px}
+  .install-steps li{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .install-steps li.step-no{display:contents}
+  .step-index{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;
+    border:1px solid rgba(214,183,124,.42);color:var(--sand);font:600 11px var(--download)}
+  .steps-arrow{color:#625e55;font-family:var(--download);padding:0 1px}
+  .install-steps code{font:600 12px Consolas,"Microsoft YaHei",monospace;color:#e7deff;
+    padding:2px 6px;border-radius:5px;background:rgba(154,123,255,.13)}
+  .assurance{margin:21px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:9px 19px;color:#908b80;font-size:12px}
+  .assurance li{display:inline-flex;align-items:center;gap:6px}
+  .assurance svg{width:13px;height:13px;color:#a88cff;flex:none}
 
-  #tools{position:fixed;right:32px;bottom:32px;z-index:5;display:flex;gap:8px}
-  button{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.05);
-    color:var(--ink);font-size:12.5px;padding:9px 14px;border-radius:10px;cursor:pointer;
-    font-family:inherit;transition:.16s}
-  button:hover{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.5)}
-  button[aria-pressed="true"]{background:rgba(139,92,246,.28);border-color:rgba(139,92,246,.7)}
+  .hero-visual{min-width:0;position:relative}
+  .hero-visual::before{content:"";position:absolute;z-index:-1;inset:16% -4% -11% 9%;border-radius:50%;
+    background:linear-gradient(115deg,rgba(110,72,255,.65),rgba(214,162,104,.31) 76%);
+    filter:blur(65px);opacity:.36;transform:rotate(-2deg)}
+  .screen-frame{position:relative;margin:0;padding:8px;border-radius:21px;
+    background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.025) 28%,rgba(154,123,255,.24));
+    box-shadow:0 38px 90px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.055)}
+  .screen-inner{position:relative;overflow:hidden;border-radius:14px;background:#050609;aspect-ratio:16/9}
+  .screen-inner img{display:block;width:100%;height:100%;object-fit:cover}
+  .shot-label{position:absolute;left:17px;bottom:17px;display:inline-flex;align-items:center;gap:8px;
+    padding:9px 13px;border-radius:9px;color:#f3efe8;background:rgba(10,11,16,.8);
+    border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px);font-size:12px;font-weight:600;letter-spacing:.02em}
+  .shot-label i{width:6px;height:6px;border-radius:50%;background:#b8a0ff;box-shadow:0 0 9px rgba(184,160,255,.9)}
+  .screen-meta{margin:15px 5px 0;display:flex;justify-content:space-between;gap:20px;color:#928d82;font-size:12px;letter-spacing:.015em}
+  .screen-meta span:last-child{font-family:var(--download);letter-spacing:.04em;white-space:nowrap}
 
+  /* ---------- edition facts ---------- */
+  .edition-strip{max-width:1360px;margin:0 auto;padding:0 44px 24px}
+  .edition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,rgba(255,255,255,.025),rgba(255,255,255,0) 70%)}
+  .edition-item{padding:24px 28px 23px;border-left:1px solid var(--line)}
+  .edition-item:first-child{border-left:0;padding-left:0}
+  .edition-item strong{display:block;font:600 31px/1 var(--download);letter-spacing:-.015em;color:var(--sand)}
+  .edition-item span{display:block;margin-top:9px;color:#a9a59b;font-size:12.5px;letter-spacing:.025em}
 
-  #tools a#btn-dl{ text-decoration:none; display:inline-flex; align-items:center;
-    border:1px solid rgba(139,92,246,.7); background:rgba(139,92,246,.28);
-    color:var(--ink); font-size:12.5px; padding:9px 16px; border-radius:10px;
-    transition:.16s }
-  #tools a#btn-dl:hover{ background:rgba(139,92,246,.45); border-color:rgba(139,92,246,.95) }
+  /* ---------- interactive weapon ---------- */
+  .weapon-zone{position:relative;margin-top:42px;padding:96px 0 104px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(15,16,24,.25),rgba(19,18,31,.78) 48%,rgba(11,12,17,.5));
+    border-top:1px solid rgba(255,255,255,.055)}
+  .weapon-zone::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 52% 62% at 26% 52%,rgba(124,88,255,.16),transparent 72%)}
+  .weapon-grid{position:relative;max-width:1360px;margin:0 auto;padding:0 44px;
+    display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-areas:"copy viewer";
+    gap:clamp(36px,5.5vw,82px);align-items:center}
+  .weapon-copy{grid-area:copy}
+  .section-tag{margin:0;display:inline-flex;align-items:center;gap:10px;color:var(--sand);font-size:12.5px;font-weight:700;letter-spacing:.1em}
+  .section-tag::before{content:"";width:22px;height:1px;background:rgba(214,183,124,.62)}
+  h2{margin:18px 0 0;font-size:clamp(38px,4.15vw,58px);line-height:1.16;font-weight:900;letter-spacing:-.05em;text-wrap:balance}
+  .weapon-copy h2{font-size:clamp(37px,3.95vw,56px)}
+  .weapon-copy>p.body{margin:24px 0 0;color:#b8b2a7;font-size:15.5px;line-height:1.9}
+  .weapon-specs{margin:30px 0 0;border-top:1px solid var(--line)}
+  .weapon-specs div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:baseline;
+    padding:14px 0;border-bottom:1px solid var(--line)}
+  .weapon-specs dt{color:#858177;font-size:12px}
+  .weapon-specs dd{margin:0;color:#e2dcd1;font-size:13px;line-height:1.55}
+  .weapon-specs dd b{font-family:var(--download);font-size:15px;font-weight:600;color:#efe8ff;letter-spacing:.01em}
+  .drag-hint{margin:22px 0 0;display:flex;align-items:center;gap:8px;color:#878278;font-size:12px;line-height:1.7}
+  .drag-hint svg{width:15px;height:15px;flex:none;color:#a98eff}
 
-  #hint{position:fixed;right:34px;top:34px;z-index:5;font-size:12px;color:var(--dim)}
+  .viewer-column{grid-area:viewer;min-width:0}
+  .viewer-shell{position:relative;height:clamp(450px,46vw,585px);border-radius:24px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.105);
+    background:
+      radial-gradient(ellipse 58% 48% at 50% 79%,rgba(119,82,244,.26),transparent 70%),
+      radial-gradient(ellipse 45% 50% at 52% 20%,rgba(214,183,124,.065),transparent 75%),
+      linear-gradient(145deg,#131522,#0a0b11 74%);
+    box-shadow:0 36px 85px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055)}
+  .viewer-shell::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.48;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:52px 52px;
+    -webkit-mask-image:radial-gradient(ellipse 68% 67% at 50% 53%,transparent 10%,#000 100%);
+    mask-image:radial-gradient(ellipse 68% 67% at 50% 53%,transparent 10%,#000 100%)}
+  .viewer-shell::after{content:"";position:absolute;z-index:1;pointer-events:none;inset:16px;border-radius:16px;
+    border:1px solid rgba(255,255,255,.03)}
+  #viewport{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:grab}
+  #viewport:active{cursor:grabbing}
+  #viewport canvas{display:block;width:100%!important;height:100%!important}
+  .viewer-caption{position:absolute;top:21px;left:22px;z-index:4;pointer-events:none;display:flex;align-items:center;gap:8px;
+    padding:8px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(11,12,19,.55);
+    backdrop-filter:blur(12px);color:#c2bdcb;font-size:11.5px;letter-spacing:.035em}
+  .viewer-caption i{width:5px;height:5px;border-radius:50%;background:var(--violet-bright);box-shadow:0 0 8px rgba(184,160,255,.85)}
+  .viewer-loading{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;
+    background:radial-gradient(ellipse at 50% 52%,rgba(40,33,72,.7),rgba(11,12,18,.96) 68%);
+    transition:opacity .45s,visibility .45s;pointer-events:none}
+  .viewer-loading.done{opacity:0;visibility:hidden}
+  .viewer-loading p{margin:0;color:#cfc8de;font-size:12.5px;letter-spacing:.04em}
+  .load-track{width:164px;height:2px;overflow:hidden;border-radius:4px;background:rgba(255,255,255,.1)}
+  .load-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#8b6aff,#d4c4ff);transition:width .25s}
+  .viewer-toolbar{position:absolute;left:21px;bottom:21px;z-index:5;display:flex;flex-wrap:wrap;gap:8px}
+  .viewer-toolbar button{appearance:none;border:1px solid rgba(255,255,255,.135);border-radius:10px;
+    padding:10px 14px;background:rgba(14,15,24,.74);backdrop-filter:blur(13px);color:#d2cddd;
+    font-size:12px;font-weight:600;letter-spacing:.025em;cursor:pointer;transition:.16s}
+  .viewer-toolbar button:hover{border-color:rgba(184,160,255,.52);background:rgba(74,56,125,.55);color:#fff}
+  .viewer-toolbar button[aria-pressed="true"]{border-color:rgba(164,139,255,.66);background:rgba(121,91,238,.3);color:#f3edff}
 
-  #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:9;
-    background:var(--bg);transition:opacity .5s}
-  #loading .bar{width:180px;height:2px;background:rgba(255,255,255,.1);overflow:hidden;border-radius:2px}
-  #loading .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-  #loading p{font-size:12.5px;color:var(--dim);margin:14px 0 0;text-align:center}
-  #loading.done{opacity:0;pointer-events:none}
+  /* ---------- three steps ---------- */
+  .ready{max-width:1360px;margin:0 auto;padding:70px 44px 76px}
+  .ready-inner{position:relative;overflow:hidden;border-radius:27px;padding:clamp(30px,4.4vw,58px);
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(34px,6vw,86px);align-items:center;
+    border:1px solid rgba(184,160,255,.2);
+    background:radial-gradient(ellipse 48% 100% at 96% 0%,rgba(129,91,255,.23),transparent 69%),linear-gradient(135deg,#171524,#101117 64%)}
+  .ready-inner::after{content:"";position:absolute;right:-102px;bottom:-114px;width:310px;height:310px;border-radius:50%;
+    border:1px solid rgba(184,160,255,.12);box-shadow:0 0 0 42px rgba(184,160,255,.03),0 0 0 84px rgba(184,160,255,.018);pointer-events:none}
+  .ready-copy,.launch{position:relative;z-index:1}
+  .ready h2{margin-top:17px;font-size:clamp(36px,3.85vw,53px)}
+  .ready-copy>p.body{margin:22px 0 0;color:#b8b2a7;font-size:15px;line-height:1.9;max-width:27em}
+  .ready-copy>p.body .phrase{display:inline-block}
+  .ready .hero-actions{margin-top:29px}
+  .launch{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;gap:0}
+  .launch li{display:grid;grid-template-columns:37px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.085)}
+  .launch li:first-child{padding-top:0}
+  .launch-num{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;color:#1a1229;background:var(--sand);
+    font:600 14px var(--download);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);margin-top:1px}
+  .launch h3{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em}
+  .launch p{margin:5px 0 0;color:#9c978d;font-size:12.5px;line-height:1.75}
+  .launch code{font:600 11.5px Consolas,"Microsoft YaHei",monospace;color:#d9ceff;padding:1px 5px;border-radius:4px;background:rgba(154,123,255,.13)}
+  .windows-note{margin:19px 0 0;display:flex;align-items:flex-start;gap:9px;color:#928d84;font-size:12px;line-height:1.8}
+  .windows-note svg{width:15px;height:15px;flex:none;margin-top:3px;color:var(--sand)}
+
+  /* ---------- footer ---------- */
+  .site-footer{border-top:1px solid rgba(255,255,255,.065);padding:28px 44px 33px}
+  .footer-inner{max-width:1272px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;color:#7d796f;font-size:11.5px;line-height:1.7}
+  .footer-links{display:flex;gap:23px;flex-wrap:wrap}
+  .footer-links a{color:#9d978c;text-decoration:none;transition:color .16s}
+  .footer-links a:hover{color:#e3d8c1}
+
+  .toast{position:fixed;z-index:50;left:50%;bottom:28px;transform:translate(-50%,18px);opacity:0;pointer-events:none;
+    max-width:calc(100vw - 34px);padding:12px 18px;border-radius:11px;background:#e8e1f5;color:#191321;
+    font-size:13px;font-weight:600;line-height:1.6;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.45);
+    transition:opacity .22s,transform .22s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .skip-link{position:fixed;left:16px;top:-70px;z-index:99;padding:10px 15px;border-radius:8px;background:#f1ede5;color:#111;text-decoration:none;transition:top .15s}
+  .skip-link:focus{top:14px}
+
+  @media (max-width:1080px){
+    .hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:38px;padding-left:36px;padding-right:36px}
+    .site-header{padding-left:36px;padding-right:36px}
+    .site-nav{gap:21px}
+    .edition-strip{padding-left:36px;padding-right:36px}
+    .weapon-grid{padding-left:36px;padding-right:36px;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:38px}
+    .ready{padding-left:36px;padding-right:36px}
+    .site-footer{padding-left:36px;padding-right:36px}
+    h1{font-size:clamp(50px,6.25vw,70px)}
+  }
+  @media (max-width:860px){
+    .site-header{height:76px;padding:0 24px}
+    .site-nav{gap:18px;font-size:13px}
+    .site-nav .nav-link{display:none}
+    .hero{grid-template-columns:1fr;min-height:auto;padding:42px 24px 62px;gap:46px}
+    .hero-copy{max-width:650px}
+    h1{font-size:clamp(52px,10vw,78px)}
+    .lede{max-width:38em}
+    .hero-visual{width:100%;max-width:680px;margin:0 auto}
+    .edition-strip{padding:0 24px 12px}
+    .edition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .edition-item{padding:22px 22px 20px}
+    .edition-item:nth-child(odd){border-left:0;padding-left:0}
+    .edition-item:nth-child(n+3){border-top:1px solid var(--line)}
+    .weapon-zone{margin-top:24px;padding:76px 0 82px}
+    .weapon-grid{grid-template-columns:1fr;grid-template-areas:"copy" "viewer";gap:40px;padding:0 24px}
+    .weapon-copy{max-width:620px}
+    .weapon-copy>p.body{max-width:36em}
+    .viewer-shell{height:clamp(410px,68vw,550px)}
+    .ready{padding:48px 24px 58px}
+    .ready-inner{grid-template-columns:1fr;gap:36px;border-radius:22px}
+    .ready-copy>p.body{max-width:34em}
+    .site-footer{padding:26px 24px 32px}
+  }
+  @media (max-width:520px){
+    .site-header{padding:0 19px}
+    .brand-copy b{font-size:15.5px}
+    .brand-copy small{font-size:9.5px;letter-spacing:.14em}
+    .nav-cta{padding:9px 12px;font-size:12px}
+    .hero{padding:37px 21px 53px;gap:38px}
+    .release-chip{font-size:11px;padding:7px 10px;gap:7px}
+    .edition-name{margin-top:24px;font-size:12.5px;letter-spacing:.065em}
+    h1{font-size:clamp(46px,14.1vw,66px);letter-spacing:-.06em}
+    .lede{margin-top:21px;font-size:15px;line-height:1.82}
+    .hero-actions{margin-top:26px;gap:10px}
+    .btn{width:100%;min-height:64px;justify-content:flex-start;padding-left:17px}
+    .btn-ghost{min-height:50px;justify-content:center;font-size:13px}
+    .install-steps{margin-top:25px;font-size:12.5px;gap:8px 6px}
+    .assurance{margin-top:19px;gap:8px 15px;font-size:11.5px}
+    .screen-frame{padding:6px;border-radius:17px}
+    .screen-inner{border-radius:12px}
+    .shot-label{left:11px;bottom:11px;font-size:10.5px;padding:7px 9px}
+    .screen-meta{font-size:10.5px;margin-top:12px}
+    .screen-meta span:last-child{display:none}
+    .edition-item{padding:19px 16px 18px}
+    .edition-item strong{font-size:27px}
+    .edition-item span{font-size:11px;line-height:1.55}
+    .weapon-zone{padding:64px 0 67px;margin-top:18px}
+    .weapon-grid{padding:0 21px;gap:32px}
+    .section-tag{font-size:11.5px}
+    h2{font-size:clamp(35px,9.8vw,46px)}
+    .weapon-copy>p.body{font-size:14.5px;margin-top:20px}
+    .weapon-specs{margin-top:24px}
+    .weapon-specs div{grid-template-columns:74px minmax(0,1fr);padding:12px 0}
+    .viewer-shell{height:405px;border-radius:18px}
+    .viewer-caption{top:15px;left:15px;font-size:10.5px;padding:7px 9px}
+    .viewer-toolbar{left:14px;bottom:14px;right:14px;gap:6px}
+    .viewer-toolbar button{padding:9px 11px;font-size:11px}
+    .ready{padding:35px 16px 48px}
+    .ready-inner{padding:28px 22px;border-radius:20px}
+    .ready .hero-actions{margin-top:25px}
+    .launch li{grid-template-columns:34px minmax(0,1fr);gap:11px;padding:16px 0}
+    .launch h3{font-size:14px}
+    .launch p{font-size:12px}
+    .windows-note{font-size:11.5px}
+    .site-footer{padding:25px 21px 30px}
+    .footer-inner{align-items:flex-start;flex-direction:column;gap:13px}
+    .footer-links{gap:10px 18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .btn-primary:hover{transform:none}
+  }
 </style>
 </head>
 <body>
-<div id="app"></div>
+<a class="skip-link" href="#main">跳到主要内容</a>
 
-<header>
-  <h1>紫电短刀</h1>
-  <p>AssaultCube 武器改造 · 自制 3D 模型在线查看</p>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="AssaultCube 紫电改造版，回到页首">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M14.8 1.8 4.9 13.6h5.7l-1.4 8.6 9.9-12.6h-5.7l1.4-7.8Z" fill="#d7c9ff"/></svg>
+    </span>
+    <span class="brand-copy"><b>AssaultCube</b><small>紫电改造版</small></span>
+  </a>
+  <nav class="site-nav" aria-label="页面导航">
+    <a class="nav-link" href="#gameplay">实机画面</a>
+    <a class="nav-link" href="#weapon">3D 武器</a>
+    <a class="nav-link" href="#install">下载说明</a>
+    <a class="nav-cta desktop-only" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip" rel="noopener">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8v8.4m0 0L4.7 6.9M8 10.2l3.3-3.3M2.6 12.1v1.2a.9.9 0 0 0 .9.9h9a.9.9 0 0 0 .9-.9v-1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      下载游戏
+    </a>
+    <a class="nav-link" href="https://github.com/Qing-afk1/ac-localization-portfolio" target="_blank" rel="noopener">GitHub</a>
+  </nav>
 </header>
 
-<div id="hint">拖动旋转 · 滚轮缩放 · 右键平移　｜　完整游戏需下载（Windows 桌面程序）</div>
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <div class="release-chip"><span class="release-dot" aria-hidden="true"></span>v1.0 已发布<i aria-hidden="true"></i>Windows 免安装版</div>
+      <p class="edition-name">AssaultCube · 中文增强版</p>
+      <h1 id="hero-title">紫电短刀，<br><span>现在就能玩。</span></h1>
+      <p class="lede">自制紫电短刀、四套可切换武器涂装，加上完整中文菜单与 44 张官方地图中文名。不用配置环境，不用自己编译，解压就能开局。</p>
 
-<div id="panel">
-  <div class="row"><span>展示模型</span><span id="stat-tris">—</span></div>
-  <div class="row"><span>入引擎</span><span>2,999 面</span></div>
-  <div class="row"><span>贴图</span><span id="stat-tex">—</span></div>
-  <div class="row"><span>文件</span><span id="stat-size">3.2 MB</span></div>
-  <div class="sep"></div>
-  <div class="row"><span>流程</span><span>减面 · PCA 正轴 · 自制 md3</span></div>
-</div>
+      <div class="hero-actions">
+        <a class="btn btn-primary desktop-only" id="download-hero" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip" rel="noopener">
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0-4.3-4.3M12 14l4.3-4.3M4.5 17.7v1.1a1.2 1.2 0 0 0 1.2 1.2h12.6a1.2 1.2 0 0 0 1.2-1.2v-1.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="btn-copy"><strong>下载 Windows 免安装版</strong><small>v1.0 · 63.6 MB · 免费下载</small></span>
+        </a>
+        <button class="btn btn-primary mobile-only" id="copy-link" type="button">
+          <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9.3 14.7 14.7 9.3M7.2 12.1l-1.7 1.7a3.4 3.4 0 0 0 4.8 4.8l1.7-1.7m3.8-4.8 1.7-1.7a3.4 3.4 0 0 0-4.8-4.8l-1.7 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <span class="btn-copy"><strong>复制本页链接</strong><small>发送到电脑，打开即可下载</small></span>
+        </button>
+        <a class="btn btn-ghost" href="#weapon"><span>先看 3D 武器</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v10m0 0-3.5-3.5M8 12.4l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <p class="mobile-note mobile-only">这是 Windows 桌面游戏。手机、平板可以继续浏览实机画面与可旋转的武器模型，到电脑上再下载开局。</p>
 
-<div id="tools">
-  <button id="btn-wire" aria-pressed="false">线框</button>
-  <button id="btn-spin" aria-pressed="true">自动旋转</button>
-  <button id="btn-reset">重置视角</button>
-  <a id="btn-dl" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip"
-     target="_blank" rel="noopener">↓ 下载游戏试玩</a>
-</div>
+      <ol class="install-steps" aria-label="安装只需三步">
+        <li><span class="step-index" aria-hidden="true">1</span>下载压缩包</li>
+        <li class="steps-arrow" aria-hidden="true">→</li>
+        <li><span class="step-index" aria-hidden="true">2</span>解压全部文件</li>
+        <li class="steps-arrow" aria-hidden="true">→</li>
+        <li><span class="step-index" aria-hidden="true">3</span>双击 <code>启动.bat</code></li>
+      </ol>
+      <ul class="assurance">
+        <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.2 3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>无需安装</li>
+        <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.2 3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>无需编译</li>
+        <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.2 3 3 7-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>不覆盖原版存档</li>
+      </ul>
+    </div>
 
-<div id="loading">
-  <div>
-    <div class="bar"><i id="loadbar"></i></div>
-    <p id="loadtext">正在载入模型…</p>
+    <div class="hero-visual" id="gameplay">
+      <figure class="screen-frame">
+        <div class="screen-inner">
+          <img src="assets/gameplay-main-menu.jpg" width="1600" height="900" alt="从发布包全新解压后启动的 AssaultCube 实机画面：中文主菜单叠在游戏场景上，右下角是手持步枪与 HUD。">
+          <span class="shot-label"><i aria-hidden="true"></i>实机启动画面</span>
+        </div>
+      </figure>
+      <p class="screen-meta"><span>从发布包全新解压后实际启动，不是概念图</span><span>WINDOWS · 1920×1080</span></p>
+    </div>
+  </section>
+
+  <section class="edition-strip" id="changes" aria-label="v1.0 版本内容">
+    <div class="edition-grid">
+      <div class="edition-item"><strong>780+</strong><span>条界面文本完成中文化</span></div>
+      <div class="edition-item"><strong>44</strong><span>张官方地图拥有中文名</span></div>
+      <div class="edition-item"><strong>4</strong><span>套武器涂装，可在游戏内切换</span></div>
+      <div class="edition-item"><strong>2,999</strong><span>面自制紫电短刀，已导入引擎</span></div>
+    </div>
+  </section>
+
+  <section class="weapon-zone" id="weapon" aria-labelledby="weapon-title">
+    <div class="weapon-grid">
+      <div class="weapon-copy">
+        <p class="section-tag">可交互的成品模型</p>
+        <h2 id="weapon-title">亲手转一转，<br>看这把紫电短刀。</h2>
+        <p class="body">在线查看器展示的是这把刀的高精度外观版，游戏内安装的是它的 2,999 面版本。从刀刃晶面到握持姿态，拖动旋转、滚轮缩放，凑近看它怎样握在手里。</p>
+        <dl class="weapon-specs">
+          <div><dt>入引擎</dt><dd><b>2,999</b> 三角面</dd></div>
+          <div><dt>制作链路</dt><dd>Blender → 自写 md3 导出器</dd></div>
+          <div><dt>手部动作</dt><dd>21 帧烘焙，刀柄与手部刚性绑定</dd></div>
+        </dl>
+        <p class="drag-hint"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.2 7.2V3.8a1.2 1.2 0 0 1 2.4 0v2.5-3.7a1.2 1.2 0 0 1 2.4 0v3.8-2.6a1.2 1.2 0 0 1 2.4 0v5.7a3.8 3.8 0 0 1-3.8 3.8H8.1a4 4 0 0 1-3.3-1.7L2.6 9.2a1.25 1.25 0 0 1 1.8-1.7l.8.8" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>拖动旋转 · 滚轮缩放 · 右键平移</p>
+      </div>
+
+      <div class="viewer-column">
+        <div class="viewer-shell">
+          <div id="viewport" role="img" aria-label="可交互的紫电短刀 3D 模型，拖动可旋转查看刀身与手部握持"></div>
+          <div class="viewer-caption"><i aria-hidden="true"></i>ONLINE 3D · 高精度外观</div>
+          <div class="viewer-loading" id="viewer-loading">
+            <div class="load-track"><i id="viewer-bar"></i></div>
+            <p id="viewer-loading-text">正在载入武器模型…</p>
+          </div>
+          <div class="viewer-toolbar" role="toolbar" aria-label="模型查看工具">
+            <button id="btn-wire" type="button" aria-pressed="false">线框</button>
+            <button id="btn-spin" type="button" aria-pressed="true">自动旋转</button>
+            <button id="btn-reset" type="button">重置视角</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ready" id="install" aria-labelledby="ready-title">
+    <div class="ready-inner">
+      <div class="ready-copy">
+        <p class="section-tag">三步进入游戏</p>
+        <h2 id="ready-title">把压缩包<br>变成一局<br>AssaultCube。</h2>
+        <p class="body"><span class="phrase">完整可玩的 Windows 版本已经发布。</span><span class="phrase">下载、解压、启动，</span><span class="phrase">进入中文主菜单就能开局。</span></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary desktop-only" id="download-bottom" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip" rel="noopener">
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0-4.3-4.3M12 14l4.3-4.3M4.5 17.7v1.1a1.2 1.2 0 0 0 1.2 1.2h12.6a1.2 1.2 0 0 0 1.2-1.2v-1.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="btn-copy"><strong>下载 v1.0 完整版</strong><small>Windows 免安装 · 63.6 MB</small></span>
+          </a>
+          <button class="btn btn-primary mobile-only" id="copy-link-bottom" type="button">
+            <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9.3 14.7 14.7 9.3M7.2 12.1l-1.7 1.7a3.4 3.4 0 0 0 4.8 4.8l1.7-1.7m3.8-4.8 1.7-1.7a3.4 3.4 0 0 0-4.8-4.8l-1.7 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <span class="btn-copy"><strong>复制本页链接</strong><small>到装有 Windows 的电脑上下载</small></span>
+          </button>
+          <a class="btn btn-ghost" href="https://github.com/Qing-afk1/ac-localization-portfolio" target="_blank" rel="noopener"><span>查看源码与制作说明</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4m0 0H5.7M12 4v6.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <ol class="launch">
+          <li><span class="launch-num" aria-hidden="true">1</span><div><h3>点击下载，拿到完整压缩包</h3><p>文件约 63.6 MB，推荐用电脑浏览器打开本页下载。</p></div></li>
+          <li><span class="launch-num" aria-hidden="true">2</span><div><h3>右键压缩包，选择“全部解压缩”</h3><p>先把所有文件释放到同一个文件夹，再去运行游戏。</p></div></li>
+          <li><span class="launch-num" aria-hidden="true">3</span><div><h3>打开解压后的文件夹，双击 <code>启动.bat</code></h3><p>进入中文主菜单后，选择“单人游戏”即可和机器人开始对局。</p></div></li>
+        </ol>
+        <p class="windows-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.9 14 13H2L8 1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M8 6.1v3.2m0 1.8v.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>如果 Windows 提示“已保护你的电脑”，点“更多信息 → 仍要运行”。不要直接在压缩包预览窗口里启动，先解压完再双击。</span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>基于开源 AssaultCube 1.3.0.2 的独立改造作品 · 原版引擎与素材版权归 AssaultCube 团队所有</span>
+    <div class="footer-links">
+      <a href="https://github.com/Qing-afk1/ac-localization-portfolio" target="_blank" rel="noopener">源码仓库</a>
+      <a href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/tag/v1.0" target="_blank" rel="noopener">v1.0 发布页</a>
+      <a href="https://github.com/Qing-afk1/ac-localization-portfolio/blob/main/NOTICE.md" target="_blank" rel="noopener">授权说明</a>
+    </div>
   </div>
-</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var toast = document.getElementById('toast');
+    var toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 3600);
+    }
+    async function copyPageLink() {
+      var url = location.href.split('#')[0];
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('链接已复制。发送到电脑，用浏览器打开即可下载游戏。');
+      } catch (err) {
+        var field = document.createElement('textarea');
+        field.value = url;
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(field);
+        field.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(field);
+        showToast(ok ? '链接已复制。发送到电脑，用浏览器打开即可下载游戏。' : '复制地址栏里的网址，发送到电脑浏览器打开即可。');
+      }
+    }
+    document.getElementById('copy-link').addEventListener('click', copyPageLink);
+    document.getElementById('copy-link-bottom').addEventListener('click', copyPageLink);
+  })();
+</script>
 
 <script type="importmap">
 {
@@ -100,121 +530,130 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const app = document.getElementById('app');
+const viewport = document.getElementById('viewport');
+const loading = document.getElementById('viewer-loading');
+const loadingText = document.getElementById('viewer-loading-text');
+const bar = document.getElementById('viewer-bar');
 
-const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-app.appendChild(renderer.domElement);
+try {
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  viewport.appendChild(renderer.domElement);
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0b0d12);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 100);
+  const cameraHome = new THREE.Vector3(1.42, 0.63, 1.78);
+  camera.position.copy(cameraHome);
 
-const camera = new THREE.PerspectiveCamera(38, innerWidth/innerHeight, 0.01, 100);
-camera.position.set(1.1, 0.5, 1.5);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.065;
+  controls.minDistance = 0.6;
+  controls.maxDistance = 6;
+  controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotateSpeed = 0.85;
+  controls.target.set(0, 0, 0);
+  controls.update();
 
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-controls.minDistance = 0.6;
-controls.maxDistance = 6;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 0.9;
+  const grid = new THREE.GridHelper(8, 40, 0x3a315e, 0x1c1b2c);
+  grid.position.y = -0.52;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.42;
+  scene.add(grid);
 
-// 地面反射感
-const grid = new THREE.GridHelper(8, 40, 0x2a2f3a, 0x181c24);
-grid.position.y = -0.55;
-scene.add(grid);
+  const key = new THREE.DirectionalLight(0xffffff, 2.45);
+  key.position.set(2.2, 3.0, 1.8);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9a7bff, 2.25);
+  rim.position.set(-2.4, 1.2, -2.0);
+  scene.add(rim);
+  const warm = new THREE.DirectionalLight(0xffd8ae, 0.52);
+  warm.position.set(-1.5, -1.2, 2.1);
+  scene.add(warm);
 
-// 关键光
-const key = new THREE.DirectionalLight(0xffffff, 2.4);
-key.position.set(2.2, 3.0, 1.8);
-scene.add(key);
-const rim = new THREE.DirectionalLight(0x8b5cf6, 2.0);
-rim.position.set(-2.4, 1.2, -2.0);
-scene.add(rim);
+  let wireOn = false;
+  const meshes = [];
+  const spinButton = document.getElementById('btn-spin');
+  spinButton.setAttribute('aria-pressed', String(controls.autoRotate));
 
-let mesh = null, wireOn = false;
+  function resize() {
+    const w = Math.max(1, viewport.clientWidth);
+    const h = Math.max(1, viewport.clientHeight);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  new ResizeObserver(resize).observe(viewport);
 
-const bar = document.getElementById('loadbar');
-const loadtext = document.getElementById('loadtext');
+  new GLTFLoader().load('assets/blade.glb?v=3', (gltf) => {
+    const root = gltf.scene;
+    const box = new THREE.Box3().setFromObject(root);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const s = 1.62 / maxDim;
+    root.scale.setScalar(s);
+    root.position.sub(center.multiplyScalar(s));
+    scene.add(root);
 
-new GLTFLoader().load('assets/blade.glb?v=2', (gltf) => {
-  const root = gltf.scene;
-
-  // 归一化尺寸并居中
-  const box = new THREE.Box3().setFromObject(root);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z);
-  const s = 1.6 / maxDim;
-  root.scale.setScalar(s);
-  root.position.sub(center.multiplyScalar(s));
-
-  let tris = 0, texSet = new Set();
-  root.traverse(o => {
-    if (o.isMesh) {
-      mesh = o;
+    let tris = 0;
+    const textureSet = new Set();
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      meshes.push(o);
       const g = o.geometry;
       tris += g.index ? g.index.count / 3 : g.attributes.position.count / 3;
-      ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach(k => {
-        if (o.material && o.material[k]) texSet.add(o.material[k].uuid);
+      ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].forEach((k) => {
+        if (o.material && o.material[k]) textureSet.add(o.material[k].uuid);
       });
+    });
+    bar.style.width = '100%';
+    loading.classList.add('done');
+    viewport.setAttribute('aria-label', '可交互的紫电短刀高精度外观模型，' + Math.round(tris).toLocaleString() + ' 个三角面；游戏内使用的版本为 2,999 个三角面。拖动可旋转查看。');
+  }, (e) => {
+    if (e.total) {
+      const pct = Math.min(99, Math.round(e.loaded / e.total * 100));
+      bar.style.width = pct + '%';
+      loadingText.textContent = '正在载入武器模型… ' + pct + '%';
     }
+  }, () => {
+    loadingText.textContent = '3D 模型暂时没有载入，刷新页面再试一次。';
+    viewport.setAttribute('aria-label', '紫电短刀 3D 模型暂时未载入');
   });
 
-  scene.add(root);
-  bar.style.width = '100%';
-  document.getElementById('stat-tris').textContent = Math.round(tris).toLocaleString() + ' 面';
-  document.getElementById('stat-tex').textContent = texSet.size + ' 张 PBR';
-  document.getElementById('loading').classList.add('done');
+  document.getElementById('btn-wire').addEventListener('click', (e) => {
+    if (!meshes.length) return;
+    wireOn = !wireOn;
+    meshes.forEach((o) => {
+      const materials = Array.isArray(o.material) ? o.material : [o.material];
+      materials.forEach((m) => { if (m) m.wireframe = wireOn; });
+    });
+    e.currentTarget.setAttribute('aria-pressed', String(wireOn));
+  });
+  spinButton.addEventListener('click', () => {
+    controls.autoRotate = !controls.autoRotate;
+    spinButton.setAttribute('aria-pressed', String(controls.autoRotate));
+  });
+  document.getElementById('btn-reset').addEventListener('click', () => {
+    camera.position.copy(cameraHome);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  });
 
-  // 自动取景
-  controls.target.set(0, 0, 0);
-  camera.position.set(1.35, 0.62, 1.75);
-  controls.update();
-}, (e) => {
-  if (e.total) {
-    const p = Math.round(e.loaded / e.total * 100);
-    bar.style.width = p + '%';
-    loadtext.textContent = '正在载入模型… ' + p + '%';
-  }
-}, (err) => {
-  loadtext.textContent = '模型载入失败：' + err;
-});
-
-document.getElementById('btn-wire').onclick = (e) => {
-  if (!mesh) return;
-  wireOn = !wireOn;
-  mesh.material.wireframe = wireOn;
-  e.currentTarget.setAttribute('aria-pressed', String(wireOn));
-};
-document.getElementById('btn-spin').onclick = (e) => {
-  controls.autoRotate = !controls.autoRotate;
-  e.currentTarget.setAttribute('aria-pressed', String(controls.autoRotate));
-};
-document.getElementById('btn-reset').onclick = () => {
-  camera.position.set(1.35, 0.62, 1.75);
-  controls.target.set(0, 0, 0);
-  controls.update();
-};
-
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
-
-renderer.setAnimationLoop(() => {
-  controls.update();
-  renderer.render(scene, camera);
-});
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, camera);
+  });
+} catch (err) {
+  loadingText.textContent = '当前浏览器没有启用 WebGL，3D 模型暂不可用。';
+}
 </script>
 </body>
 </html>

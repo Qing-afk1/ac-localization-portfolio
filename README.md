@@ -11,9 +11,9 @@
 
 ## 试玩
 
-**⬇️ [下载 AssaultCube 中文增强版 v1.0](https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip)**（63 MB，Windows）
+**⬇️ [直接下载 AssaultCube 中文增强版 v1.0](https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip)**（63.6 MB，Windows）
 
-解压后双击 `启动.bat` 直接进游戏，无需安装。
+推荐直接打开 **[作品页](https://qing-afk1.github.io/ac-localization-portfolio/)**：桌面端首屏就是下载入口，手机端会给出“复制链接到电脑”的提示。下载后先全部解压，再双击 `启动.bat`，无需安装或编译。
 含全中文界面、44 张地图中文名、自制 3D 匕首、5 套武器皮肤、画质拉满配置。
 
 > 为什么不能直接在浏览器里玩：这是编译好的 C++ / OpenGL 桌面程序（`.exe`），
@@ -21,9 +21,9 @@
 > 要真正网页化需要 Emscripten 把引擎移植到 WebGL，工程量远超本次改造。
 > 折中方案：下面的在线 3D 查看器 + 下载版。
 
-## 在线查看
+## 预览与 3D 模型
 
-🔗 **[打开 3D 在线查看器](https://qing-afk1.github.io/ac-localization-portfolio/)** —— 可旋转缩放，看减面后的成品模型（2,999 面 / 4K PBR 重采样）
+🔗 **[作品页](https://qing-afk1.github.io/ac-localization-portfolio/)** 首屏展示从发布包解压后实际启动的画面；下方可以旋转、缩放查看自制匕首的**高精度外观模型（59,999 三角面）**。真正写入游戏引擎的是优化后的 **2,999 面**版本。
 
 > 桌面 C++ 游戏本身不能直接在浏览器里跑（Cube 引擎是 OpenGL 固定管线 + SDL2）。
 > 想试玩可以下载 `可玩版本.zip`（Windows），或看下面的截图。
