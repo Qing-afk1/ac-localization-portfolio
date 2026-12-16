@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>末班车 03:17｜AssaultCube 紫电夜行版 3.0</title>
-<meta name="description" content="停电后的旧城，三种追逐者。接通信号，赶上末班车。查看实机画面，下载 Windows 版。">
+<title>末日逃生《末班车 03:17》新上线｜AssaultCube 紫电夜行版 3.0</title>
+<meta name="description" content="末日逃生《末班车 03:17》新上线，胆小勿入！紫电夜行版 3.0 还可体验个人与团队枪战、旧城夜战和三条计时路线。">
 <meta name="theme-color" content="#090b0f">
-<meta property="og:title" content="末班车 03:17｜AssaultCube 紫电夜行版 3.0">
-<meta property="og:description" content="停电后的旧城，三种追逐者。接通信号，赶上末班车。查看实机画面，下载 Windows 版。">
-<meta property="og:image" content="https://qing-afk1.github.io/ac-localization-portfolio/assets/last-dark.jpg">
+<meta property="og:title" content="末日逃生《末班车 03:17》新上线｜AssaultCube 紫电夜行版 3.0">
+<meta property="og:description" content="末日逃生《末班车 03:17》新上线，胆小勿入！紫电夜行版 3.0 还可体验个人与团队枪战、旧城夜战和三条计时路线。">
+<meta property="og:image" content="https://qing-afk1.github.io/ac-localization-portfolio/assets/last-creep.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317142b'/%3E%3Cpath d='M19 3 7 18h8l-2 11 12-17h-8z' fill='%23b8a0ff'/%3E%3C/svg%3E">
 <script>
@@ -330,10 +330,19 @@
 body{background:#080f12;color:#eee9da}
 #main{overflow-x:clip}
 .hero{min-height:auto;padding-block:clamp(45px,7vw,110px);gap:4vw;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.hero::before{background:radial-gradient(ellipse,rgba(65,129,122,.26),transparent 68%)}
+.hero::before{background:radial-gradient(ellipse,rgba(154,37,25,.23),transparent 68%)}
 .hero::after,.hero-visual::before{display:none}
 .edition-name{margin:0 0 20px;color:#a6ccc5;font-size:15px}
-h1 img{display:block;width:100%;height:auto;max-width:465px}
+#hero-title img{display:block;width:100%;height:auto;max-width:465px}
+.premiere{display:flex;gap:13px;align-items:center;margin:0 0 14px;color:#fff1dc;letter-spacing:.09em;font-size:18px}
+.premiere b{background:#f25b48;color:#160707;padding:5px 9px;font-size:14px;transform:skew(-6deg)}
+.premiere span{color:#ff8070;border-left:1px solid #744441;padding-left:13px;font-size:16px;font-weight:bold}
+@media(max-width:390px){.premiere{gap:9px;font-size:16px}.premiere span{font-size:15px;padding-left:9px}}
+.guide{padding:20px 0;border-bottom:1px solid var(--line);color:#d3c4ff}
+.guide summary{cursor:pointer;width:fit-content;font-weight:600;font-size:16px}
+.guide[open] summary{margin-bottom:20px}
+
+@media(max-width:550px){.stills{flex-wrap:wrap;column-gap:6px;row-gap:0}.modes .edition-item strong{font-size:18px;line-height:1.4}}
 .lede{color:#d9dfd7;font-size:17px;max-width:27em}
 .alert{font-size:13px;color:#f4a594;line-height:1.7;margin:12px 0 0}
 .screen-frame,.screen-inner{border-radius:2px;padding:0;box-shadow:none}
@@ -376,9 +385,10 @@ h1 img{display:block;width:100%;height:auto;max-width:465px}
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="edition-name">AssaultCube 紫电夜行版 3.0</p>
+      <p class="edition-name">AssaultCube 紫电夜行版 3.0　 /　多模式 FPS</p>
+      <div class="premiere"><b>新上线</b><strong>末日逃生</strong><span>胆小勿入</span></div>
       <h1 id="hero-title"><img src="assets/last-title.png" alt="末班车 03:17" width="1024" height="256"></h1>
-      <p class="lede">旧城停电了。街角的电话响起，你得留在原地接听。身后的脚步越来越近。你会先回头，还是等信号接通？</p>
+      <p class="lede">凌晨 03:17，旧城停电。接起街角的电话，身后的脚步越来越近。你会先回头，还是等信号接通？</p>
       <p class="alert">含突脸与突然音效。选关时可切换为缓和模式。</p>
       <div class="hero-actions">
         <a class="btn btn-primary desktop-only" id="download-hero" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v3.0/AssaultCube-Nightfall-v3.0-Windows.zip" rel="noopener">
@@ -389,9 +399,9 @@ h1 img{display:block;width:100%;height:auto;max-width:465px}
           <span class="btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9.3 14.7 14.7 9.3M7.2 12.1l-1.7 1.7a3.4 3.4 0 0 0 4.8 4.8l1.7-1.7m3.8-4.8 1.7-1.7a3.4 3.4 0 0 0-4.8-4.8l-1.7 1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
           <span class="btn-copy"><strong>复制本页链接</strong><small>发送到电脑，打开即可下载</small></span>
         </button>
-        <a class="btn btn-ghost" href="#changes"><span>逃生指南</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v10m0 0-3.5-3.5M8 12.4l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-ghost" href="#changes"><span>全部玩法</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.4v10m0 0-3.5-3.5M8 12.4l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
-      <p class="mobile-note mobile-only">手机可以查看实机画面。请在 Windows 电脑上下载并运行游戏。</p>
+      <p class="mobile-note mobile-only">手机看实机画面，Windows 电脑下载试玩。</p>
 
       <ol class="install-steps" aria-label="安装只需三步">
         <li><span class="step-index" aria-hidden="true">1</span>下载压缩包</li>
@@ -410,25 +420,35 @@ h1 img{display:block;width:100%;height:auto;max-width:465px}
     <div class="hero-visual" id="gameplay">
       <figure class="screen-frame">
         <div class="screen-inner">
-          <img id="still" src="assets/last-dark.jpg" width="1280" height="720" alt="旧城停电，第一处电箱亮起">
+          <img id="still" src="assets/last-creep.jpg" width="1280" height="720" alt="追逐者从街口冲来">
         </div>
       </figure>
       <div class="stills" aria-label="切换实机画面">
-        <button type="button" data-img="dark" aria-pressed="true" data-alt="旧城停电，第一处电箱亮起">停电街区</button>
-        <button type="button" data-img="creep" aria-pressed="false" data-alt="追逐者从街口冲来">追逐者</button>
-        <button type="button" data-img="select" aria-pressed="false" data-alt="三个夜晚与惊吓强度选择">选择夜晚</button>
+        <button type="button" data-img="creep" aria-pressed="true" data-alt="追逐者从街口冲来">追逐</button>
+        <button type="button" data-img="dark" aria-pressed="false" data-alt="旧城停电，第一处电箱亮起">逃生</button>
+        <button type="button" data-img="select" aria-pressed="false" data-alt="三个夜晚与惊吓强度选择">选关</button>
+        <button type="button" data-img="custom" aria-pressed="false" data-alt="自定义对局，选择个人死斗、团队死斗或生存模式">枪战</button>
+        <button type="button" data-img="trial" aria-pressed="false" data-alt="旧城计时挑战，沿着发光圆环穿过街区">计时</button>
         <button type="button" data-img="opening" aria-pressed="false" data-alt="紫电夜行版中文主菜单">主菜单</button>
       </div>
-      <p class="screen-meta"><span id="scene" aria-live="polite">旧城停电，第一处电箱亮起</span><span>实机截图</span></p>
+      <p class="screen-meta"><span id="scene" aria-live="polite">追逐者从街口冲来</span><span>实机截图</span></p>
     </div>
   </section>
-  <section class="edition-strip" id="changes" aria-label="逃生指南">
+  <section class="edition-strip" id="changes" aria-label="玩法介绍">
+    <div class="edition-grid modes">
+      <div class="edition-item"><strong>快速枪战与夜战</strong><span>从「单人游戏」进入快速对局，或选择「旧城夜战」。每局 5 分钟，对手是 5 名中等难度的机器人。</span></div>
+      <div class="edition-item"><strong>自定义对局</strong><span>个人死斗、团队死斗、最后幸存、团队生存……选择地图、人数和难度，打完可在个人档案回看最近 5 场完整对局的成绩。</span></div>
+      <div class="edition-item"><strong>旧城计时挑战</strong><span>从「南街初夜」到「末班列车」和「环城夜行」，沿路线依次穿过光环。每条路线单独评定奖牌，保存个人最快时间。</span></div>
+      <div class="edition-item"><strong>末日逃生</strong><span>《末班车》有三个夜晚。白面会一路紧追，笑脸被注视时停步，多眼会突然加速。接通所有信号，在倒计时结束前逃到车站。</span></div>
+    </div>
+    <details class="guide"><summary>《末班车》逃生指南</summary>
     <div class="edition-grid">
       <div class="edition-item"><strong>合闸</strong><span>黄色是电箱。等指针进入亮区，按 E 合闸。</span></div>
       <div class="edition-item"><strong>接听</strong><span>靠近蓝绿色电话，按住 E，直到信号接通。</span></div>
       <div class="edition-item"><strong>脱身</strong><span>面向追逐者按 F 释放强光。再次使用前需要充电。</span></div>
       <div class="edition-item"><strong>上车</strong><span>所有信号接通后，跟着红色标记到车站，按 E 上车。</span></div>
     </div>
+    </details>
   </section>
   <script>
     const still=document.querySelector('#still'),scene=document.querySelector('#scene');
@@ -474,7 +494,7 @@ h1 img{display:block;width:100%;height:auto;max-width:465px}
     <div class="ready-inner">
       <div class="ready-copy">
         <p class="section-tag">三步进入游戏</p>
-        <h2 id="ready-title">今晚，<br>你能赶上车吗？</h2>
+        <h2 id="ready-title">今晚，<br>先玩哪一局？</h2>
         <p class="body"><span class="phrase">完整可玩的 Windows 版本已经发布。</span><span class="phrase">下载、解压、启动，</span><span class="phrase">进入中文主菜单就能开局。</span></p>
         <div class="hero-actions">
           <a class="btn btn-primary desktop-only" id="download-bottom" href="https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v3.0/AssaultCube-Nightfall-v3.0-Windows.zip" rel="noopener">
@@ -493,7 +513,7 @@ h1 img{display:block;width:100%;height:auto;max-width:465px}
         <ol class="launch">
           <li><span class="launch-num" aria-hidden="true">1</span><div><h3>点击下载，拿到完整压缩包</h3><p>文件约 77.1 MB，推荐用电脑浏览器打开本页下载。</p></div></li>
           <li><span class="launch-num" aria-hidden="true">2</span><div><h3>右键压缩包，选择“全部解压缩”</h3><p>先把所有文件释放到同一个文件夹，再去运行游戏。</p></div></li>
-          <li><span class="launch-num" aria-hidden="true">3</span><div><h3>打开解压后的文件夹，双击 <code>启动.bat</code></h3><p>主菜单选择「恐怖逃生 · 末班车」。首次建议从「断电之夜」开始。</p></div></li>
+          <li><span class="launch-num" aria-hidden="true">3</span><div><h3>打开解压后的文件夹，双击 <code>启动.bat</code></h3><p>枪战和计时挑战都在「单人游戏」里。想体验惊吓剧情，直接选「恐怖逃生 · 末班车」。</p></div></li>
         </ol>
         <p class="windows-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.9 14 13H2L8 1.9Z" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M8 6.1v3.2m0 1.8v.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg><span>请保留 original 和 nightfall 两个目录。旧版用户请解压到新文件夹，下载校验值见版本发布页。</span></p>
       </div>
