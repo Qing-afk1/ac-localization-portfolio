@@ -1,35 +1,27 @@
-# AssaultCube 引擎级汉化与武器系统改造
+# 紫电夜行版 3.0 · 末班车 03:17
 
-这是我**一个人独立完成**的 AssaultCube 改版，所有改造和制作均由我自己完成，没有其他人参与：
+[实机画面与玩法](https://qing-afk1.github.io/ac-localization-portfolio/) · [下载 Windows 版](https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v3.0/AssaultCube-Nightfall-v3.0-Windows.zip) · [版本说明与校验值](https://github.com/Qing-afk1/ac-localization-portfolio/releases/tag/v3.0)
 
-- 修改 C++ 游戏引擎，重写字体层、文本处理与中文运行环境；
-- 自己生成中文字库，完成界面文本的抽取、翻译与回写；
-- 自己制作武器皮肤、自制 3D 匕首和 Blender → md3 导出器；
-- 自己整合资源、配置、可玩版本，并完成 Windows 免安装包的打包与发布。
+这是基于 AssaultCube 1.3.0.2 的非官方单人恐怖逃生模组。请完整解压，双击「启动.bat」，选择「恐怖逃生 · 末班车」。有突脸和突然音效，选关时可切换为缓和模式。
 
-> 底子是开源项目 **AssaultCube 1.3.0.2**（freeware，源码公开）；
-> 我在它的源码与素材之上独立完成了上述全部改造。原始引擎与素材的授权见 [NOTICE.md](NOTICE.md)。
+![停电街区实机](docs/assets/last-dark.jpg)
 
-![主菜单](screenshots/01-main-menu.jpg)
+三个夜晚采用不同的追逐规则。接通所有信号后，赶到红色出口上车。按 E 合闸，按住 E 接听，按 F 使用强光，按 Esc 暂停。单人菜单保留机器人对局、旧城夜战和计时挑战。
 
-## 试玩
+## 实现
 
-**⬇️ [直接下载 AssaultCube 中文增强版 v1.0](https://github.com/Qing-afk1/ac-localization-portfolio/releases/download/v1.0/AssaultCube-CN-v1.0.zip)**（63.6 MB，Windows）
+- [末班车逻辑](nightfall/lasttrain.h) 包含街区网格寻路、视线判断、交互、惊吓、结算和本地存档。
+- [夜行版界面与计时逻辑](nightfall/nightfall.h) 连接引擎菜单、输入与 OpenGL 绘制。以上为改版模块源码，需集成至引擎，无法单独编译。
+- 原始游戏文件和改版分别放在 original 与 nightfall 目录，存档在 home 目录。版权信息见 [NOTICE.md](NOTICE.md)。
 
-推荐直接打开 **[作品页](https://qing-afk1.github.io/ac-localization-portfolio/)**：桌面端首屏就是下载入口，手机端会给出“复制链接到电脑”的提示。下载后先全部解压，再双击 `启动.bat`，无需安装或编译。
-含全中文界面、44 张地图中文名、自制 3D 匕首、5 套武器皮肤、画质拉满配置。
-
-> 为什么不能直接在浏览器里玩：这是编译好的 C++ / OpenGL 桌面程序（`.exe`），
-> GitHub Pages 只能托管静态网页，浏览器无法执行 PE 二进制。
-> 要真正网页化需要 Emscripten 把引擎移植到 WebGL，工程量远超本次改造。
-> 折中方案：下面的在线 3D 查看器 + 下载版。
+## 早期版本的改造记录
 
 ## 预览与 3D 模型
 
-🔗 **[作品页](https://qing-afk1.github.io/ac-localization-portfolio/)** 首屏展示从发布包解压后实际启动的画面；下方可以旋转、缩放查看自制匕首的**高精度外观模型（59,999 三角面）**。真正写入游戏引擎的是优化后的 **2,999 面**版本。
+🔗 **[作品页](https://qing-afk1.github.io/ac-localization-portfolio/)** 首屏展示夜行版实机画面；下方可以旋转、缩放查看自制匕首的**高精度外观模型（59,999 三角面）**。真正写入游戏引擎的是优化后的 **2,999 面**版本。
 
 > 桌面 C++ 游戏本身不能直接在浏览器里跑（Cube 引擎是 OpenGL 固定管线 + SDL2）。
-> 想试玩可以下载 `可玩版本.zip`（Windows），或看下面的截图。
+> 想试玩可以下载 `AssaultCube-Nightfall-v3.0-Windows.zip`（Windows），或看下面的截图。
 
 ## 技术栈
 
